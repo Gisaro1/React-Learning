@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useState} from 'react';
 import Plus from '../Components/Assets/icons8-addition-50.png'
 function Main() {
-    const [ingredients,setIngredients] = useState<string[]>(["Chicken", "Oregano", "Tomatoes"])
+    const [ingredients,setIngredients] = useState<string[]>([])
     const [newIngredient,setNewIng] = useState<string>('')
     function HandleIngredient(e:React.FormEvent){
         e.preventDefault()
@@ -16,12 +16,11 @@ function Main() {
                 <div className='w-140 border border-[#d1d5db] h-10 flex items-center rounded-md'>
                     <input type="text" placeholder='e.g.Oregano' name='ingredient' className='border-0 w-full outline-none pl-4' value={newIngredient} onChange={e => setNewIng(e.target.value)} />
                 </div>
-                    <button className='bg-black w-64 h-10 rounded-md flex items-center cursor-pointer justify-center'>
-                    <img src={Plus} alt="" className='h-8' />
-                    <h1 className='text-white font-semibold'>Add</h1>
+                <button className='bg-black w-64 h-10 gap-2 rounded-md flex items-center cursor-pointer justify-center'>
+                    <img src={Plus} alt="Submit" className='h-8'/> <p className='text-white font-semibold'>Add Ingredients</p>  
                 </button>
             </form>
-            <ul className='list-disc pt-12'>{ingredients.map((ingredient,index) => (<li key={index}>{ingredient}</li>))}</ul>    
+            <ul className='text-xl text-black absolute bottom-32 left-1/2 -translate-x-1/2 list-disc'>{ingredients.map((ingredient,index) => (<li key={index}>{ingredient}</li>))}</ul>    
         </div>
     </div>
   )
