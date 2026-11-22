@@ -2,6 +2,7 @@ import { useReducer } from "react"
 import {Add} from '../Components/Assets/index'
 import {Sub} from '../Components/Assets/index'
 
+
 interface State{
         count:number
         error:string | null
@@ -15,9 +16,19 @@ function User() {
 
         switch(type){
             case "increment":{
-                return{...state ,count:state.count + 1}
+                const newNum = state.count + 1
+                const hasError = newNum > 5
+                return{...state ,
+                    count:hasError ? state.count:newNum,
+                    error:hasError ? "Reached Maximum number" :null
+                }
             } case "decrement":{
-                return{...state,count:state.count - 1}
+                const newNum = state.count - 1
+                const hasError = newNum < 0
+                return{...state ,
+                    count:hasError ? state.count:newNum,
+                    error:hasError ? "Reached minmum number" :null
+                }
             }
             default:
                 return state
@@ -27,7 +38,7 @@ function User() {
   return (
     <div className="bg-pink-700 font-mono text-indigo-100 h-screen relative">
         <div className="bg-[#ffffff] absolute w-[12.5%] h-[25%] left-[42%] top-[33%] rounded-full flex items-center justify-center">
-            {state.error && <div>hey</div>}
+            {state.error && <div className="text-white bg-red-700 rounded p-3 absolute font-bold overflow-hidden shadow-md">{state.error}</div>}
                 <h1 className='font-mono font-semibold text-6xl text-gray-950' >{state.count}</h1>
                 </div>
                 <div className="bg-[#ea0d0d] absolute object w-[6.25%] h-[12.5%] left-[37%] top-[33%] rounded-full flex items-center justify-center ">
