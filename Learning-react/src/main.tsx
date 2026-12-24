@@ -12,7 +12,7 @@ import ProfilePages from './Pages/ProfilePages'
 const router = createBrowserRouter([{
   path: '/',
   element:<HomePage/>,
-  errorElement:<NotFound></NotFound>
+  errorElement:<div className='bg-red-500 h-screen'>wabyishe</div>
 },
 {
   path:"/profiles",
